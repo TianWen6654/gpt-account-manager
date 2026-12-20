@@ -16,10 +16,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Compile and check the unsigned manager
-        shell: powershell
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          & .\build.ps1
+          powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .\build.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
           $exe = Get-Item -LiteralPath '.\gpt账号管理.exe'
           if ($exe.VersionInfo.ProductName -ne 'gpt账号管理' -or !$exe.VersionInfo.ProductVersion) {
               throw 'Missing product metadata'
