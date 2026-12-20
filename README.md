@@ -2,6 +2,8 @@
 
 Windows 上的 Codex 账号和额度管理器。独立模式支持在浏览器登录、查看额度和切换个人或团队工作空间。也可以连接 Microsoft Store 版 Codex 桌面端。
 
+[Code signing policy](#code-signing-policy) · [隐私说明 / Privacy policy](PRIVACY.md) · [Apache-2.0](LICENSE)
+
 **[下载 Windows x64 独立版](https://github.com/TianWen6654/gpt-account-manager/releases/latest/download/gpt-account-manager-v1.2.0-windows-x64.zip)** · [查看版本记录与 SHA-256 校验文件](https://github.com/TianWen6654/gpt-account-manager/releases)
 
 ## 开始使用
@@ -44,5 +46,24 @@ Windows 上的 Codex 账号和额度管理器。独立模式支持在浏览器�
 
 第一条命令只编译管理器。第二条命令会重新构建，从 [OpenAI Codex 官方发布页](https://github.com/openai/codex/releases/tag/rust-v0.179.0) 下载固定版本的 Windows x64 app-server，校验 SHA-256，并在 `dist` 目录生成独立版压缩包和校验文件。管理器在使用独立组件前也会核对其文件哈希。
 
-本项目为非官方工具，与 OpenAI 无隶属关系。独立包中的 `runtime/codex-app-server.exe` 来自 OpenAI Codex 0.179.0，仅重命名。随附的 [LICENSE](third-party/codex/LICENSE) 和 [NOTICE](third-party/codex/NOTICE) 适用于该第三方组件。
+本项目为非官方工具，与 OpenAI 无隶属关系。独立包中的 `runtime/codex-app-server.exe` 来自 OpenAI Codex 0.179.0，仅重命名。随附的 [LICENSE](https://github.com/TianWen6654/gpt-account-manager/blob/main/third-party/codex/LICENSE) 和 [NOTICE](https://github.com/TianWen6654/gpt-account-manager/blob/main/third-party/codex/NOTICE) 适用于该第三方组件。
 
+## Code signing policy
+
+**当前状态**　v1.2.0 管理器为未签名版本。项目正在准备 SignPath Foundation 申请，尚未获得批准。下载后可使用发布页的 SHA-256 校验文件核对压缩包。
+
+The v1.2.0 manager is unsigned. The project has not been approved by SignPath Foundation. The following attribution will apply only to future releases actually signed under that program.
+
+> Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Author, committer, reviewer and release signing approver — [TianWen6654](https://github.com/TianWen6654). External changes require maintainer review. Signing requires manual approval and multi-factor authentication for source control and SignPath access.
+- Only the project's own `gpt账号管理.exe` built from reviewed source by [GitHub Actions](https://github.com/TianWen6654/gpt-account-manager/actions/workflows/build.yml) is in scope. The upstream OpenAI executable retains its own signature.
+- [Privacy policy](https://github.com/TianWen6654/gpt-account-manager/blob/main/PRIVACY.md) covers background requests, local storage, notifications and third-party services.
+
+## 卸载
+
+如需注销，请先在对应入口退出登录。关闭管理器后删除解压的文件夹和快捷方式即可。新增账号的本地资料会保留，详见[隐私说明](PRIVACY.md)。请保留与其他 Codex 客户端共用的默认配置。
+
+## 许可证
+
+Copyright 2026 TianWen6654. 本项目的管理器源码和构建脚本采用 [Apache License 2.0](LICENSE)。第三方组件遵循各自的许可和声明。

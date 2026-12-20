@@ -23,7 +23,7 @@ try {
     } finally {$inputZip.Dispose()}
     & "$PSScriptRoot\build.ps1" -OutputName (Join-Path $stage 'gpt账号管理.exe')
     Copy-Item -LiteralPath 'third-party\codex\LICENSE','third-party\codex\NOTICE' -Destination $runtime
-    Copy-Item -LiteralPath 'README.md' -Destination $stage
+    Copy-Item -LiteralPath 'README.md','LICENSE','PRIVACY.md' -Destination $stage
     $name='gpt-account-manager-v1.2.0-windows-x64.zip'
     $package=Join-Path $out $name
     $tmp=Join-Path $out ('archive-'+[guid]::NewGuid().ToString('N')+'.zip')

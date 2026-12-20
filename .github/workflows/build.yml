@@ -1,0 +1,36 @@
+name: Build Windows manager
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manager:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compile and check the unsigned manager
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & .\build.ps1
+          $exe = Get-Item -LiteralPath '.\gpt账号管理.exe'
+          if ($exe.VersionInfo.ProductName -ne 'gpt账号管理' -or !$exe.VersionInfo.ProductVersion) {
+              throw 'Missing product metadata'
+          }
+          if ((Get-AuthenticodeSignature -FilePath $exe.FullName).Status -ne 'NotSigned') {
+              throw 'Expected an unsigned manager'
+          }
+          Get-FileHash -LiteralPath $exe.FullName -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-windows-manager
+          path: gpt账号管理.exe
+          if-no-files-found: error
+          retention-days: 14
